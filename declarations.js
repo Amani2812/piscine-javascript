@@ -15,3 +15,7 @@ const nested = Object.freeze({
   })
 });
 Object.freeze(nested);
+console.log(escapeStr);
+console.log(arr);
+console.log(obj);
+console.log(nested);
