@@ -1,4 +1,4 @@
-const id = (n)
-const getLength = (n) => n.length;
+const id = (id)
+const getLength = (getLength) => n.length;
 console.log(id)
 console.log(getLength)
