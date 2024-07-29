@@ -1,4 +1,2 @@
-const id = (id)
-const getLength = (getLength) => n.length;
-console.log(id)
-console.log(getLength)
+const id = (arg) => arg;
+const getLength = (input) => input.length;
