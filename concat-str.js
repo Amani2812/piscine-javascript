@@ -1,1 +1,3 @@
-function concatStr (arg, arg2) { return arg + arg2; }
+function concatStr(a, b) {
+    return a + b;
+}
