@@ -15,6 +15,3 @@ function kiss(input){
         return [lastCharacter, firstCharacter];
     }
 }
-console.log(kiss('yolo'));
-console.log(last('yolo'));
-console.log(first('yolo'));
