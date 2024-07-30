@@ -1,2 +1,2 @@
-const isPositive = (value) => (value ? 'yes' : 'no')
-const abs = (value) => (value)
+const isPositive = (value) => (value > 0)
+const abs = (value) => (value < 0 ? -value : value)
