@@ -1,1 +1,1 @@
-const concatStr = ('arg', 'arg2') === 'arg' + 'arg2'
+function concatStr (arg, arg2) { return arg + arg2; }
