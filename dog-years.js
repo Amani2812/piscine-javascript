@@ -22,5 +22,9 @@ function dogYears(planet, ageInSeconds) {
         throw new Error('Invalid planet');
     }
 
-    return ageInSeconds / 31536000 * planetConversionFactors[planet.toLowerCase()] * 7;
+    const earthSecondsInYear = 31557600;
+
+    const dogYears = (ageInSeconds / earthSecondsInYear / planetConversionFactors[planet.toLowerCase()] * 7).toFixed(2);
+
+    return parseFloat(dogYears);
 }
