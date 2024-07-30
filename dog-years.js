@@ -2,7 +2,7 @@ function dogYears(planet, ageInSeconds) {
     let earthYears;
     switch (planet.toLowerCase()) {
         case 'earth':
-            earthYears = ageInSeconds / 31536000;
+            earthYears = ageInSeconds / 31536000 * 1.0;
             break;
         case 'mercury':
             earthYears = ageInSeconds / 31536000 * 0.2408467;
