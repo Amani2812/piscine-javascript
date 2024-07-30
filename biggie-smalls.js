@@ -1,8 +1,4 @@
-const smalls = x / y < Number.MIN_VALUE
-? Math.floor(x / y)
-: 0;
+const smalls = Number.MIN_VALUE
 console.log(smalls);
-const biggie = x * y > Number.MAX_VALUE
-? Math.floor(x * y)
-: 0;
+const biggie = Number.MAX_VALUE0;
 console.log(biggie);
