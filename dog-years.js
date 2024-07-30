@@ -1,4 +1,8 @@
 function dogYears(planet, ageInSeconds) {
+    if (typeof planet !== 'string') {
+        throw new Error('Planet must be a string');
+    }
+
     if (ageInSeconds <= 0) {
         throw new Error('Age in seconds must be a positive number');
     }
