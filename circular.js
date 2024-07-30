@@ -1,2 +1,3 @@
-const circular = circular
-console.log("Circular:", circular); 
+const circular = { circular: null };
+circular.circular = circular;
+console.log("Circular:", circular);
