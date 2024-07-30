@@ -1,7 +1,6 @@
 function dogYears(planet, ageInSeconds) {
     if (ageInSeconds <= 0) {
-        alert('Age in seconds must be a positive number');
-        return;
+        throw new Error('Age in seconds must be a positive number');
     }
 
     const planetConversionFactors = {
@@ -16,11 +15,8 @@ function dogYears(planet, ageInSeconds) {
     };
 
     if (!planetConversionFactors[planet.toLowerCase()]) {
-        alert('Invalid planet');
-        return;
+        throw new Error('Invalid planet');
     }
 
-    let earthYears = ageInSeconds / 31536000 * planetConversionFactors[planet.toLowerCase()];
-    const dogYears = earthYears * 7;
-    return dogYears;
+    return ageInSeconds / 31536000 * planetConversionFactors[planet.toLowerCase()] * 7;
 }
