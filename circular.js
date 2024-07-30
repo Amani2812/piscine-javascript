@@ -1,2 +1,2 @@
-const circular = JSON.parse(JSON.stringify(circular));
+const circular = circular
 console.log(circular); 
