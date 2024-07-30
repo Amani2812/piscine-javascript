@@ -30,5 +30,4 @@ function dogYears(planet, ageInSeconds) {
             return;
     }
     const dogYears = earthYears * 7;
-    alert(`Your dog is ${dogYears.toFixed(2)} years old on ${planet}!`);
 }
