@@ -1,3 +1,1 @@
-const concatStr = ('a', 'b') === 'a' + 'b'
-console.log(concatStr('a', 'a')) 
-console.log(concatStr('a', 'b')) 
+const concatStr = ('arg', 'arg2') === 'arg' + 'arg2'
