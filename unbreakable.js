@@ -38,6 +38,16 @@ function join(arr, separator) {
         throw new TypeError('First argument must be an array');
     }
 
-    // Use the built-in Array.prototype.join method
-    return arr.join(separator);
+    // Initialize an empty string to hold the joined result
+    let result = '';
+
+    // Iterate over the array to manually join the elements
+    for (let i = 0; i < arr.length; i++) {
+        result += arr[i];
+        if (i < arr.length - 1) {
+            result += separator;
+        }
+    }
+
+    return result;
 }
