@@ -25,3 +25,9 @@ function myFloor(x) {
 function trunc(x) {
     return x < 0 ? myCeil(x) : myFloor(x);
 }
+
+const numbers = [3.7, -3.7, 3.1, -3.1];
+console.log(numbers.map(round));
+console.log(numbers.map(myFloor));
+console.log(numbers.map(trunc));
+console.log(numbers.map(myCeil));
