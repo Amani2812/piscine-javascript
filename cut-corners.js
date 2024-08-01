@@ -1,9 +1,10 @@
 function round(x) {
-    if (x >= 0) {
-      return myFloor(x + 0.5);
-    } else {
-      return myCeil(x - 0.5);
-    }
+  let decimal = x - Math.floor(x);
+  if (decimal >= 0.5) {
+    return Math.ceil(x);
+  } else {
+    return Math.floor(x);
+  }
 }
   
 function myCeil(x) {
