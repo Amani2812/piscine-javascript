@@ -1,0 +1,6 @@
+Create a function named repeat that takes a string and a number as arguments, and returns the string repeated as many times as the number describes. It should function like String.repeat(), but of course you must make your own.
+Code provided
+
+    The provided code will be added to your solution, and does not need to be submitted.
+
+String.prototype.repeat = undefined
