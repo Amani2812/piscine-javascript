@@ -1,3 +1,7 @@
-function repeat(string, number){
-    return string.repeat(number);
+function repeat(string, number) {
+    let result = '';
+    for (let i = 0; i < number; i++) {
+      result += string;
     }
+    return result;
+  }
