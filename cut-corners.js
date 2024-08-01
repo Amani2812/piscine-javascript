@@ -1,15 +1,15 @@
-function round(num) {
-  return num < 0 ? -floor(-num + 0.5) : floor(num + 0.5);
+function round(int) {
+  return Math.round(int);
 }
 
-function ceil(num) {
-  return (num === Math.floor(num)) ? num : (num < 0 ? -Math.floor(-num) : Math.floor(num) + 1);
+function floor(int) {
+  return Math.floor(int);
 }
 
-function floor(num) {
-  return num < 0 ? -Math.ceil(-num) : Math.floor(num);
+function ceil(int) {
+  return Math.ceil(int);
 }
 
-function trunc(num) {
-  return num < 0 ? -Math.floor(-num) : Math.floor(num);
+function trunc(int) {
+  return Math.trunc(int);
 }
