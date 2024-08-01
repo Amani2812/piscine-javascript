@@ -1,9 +1,9 @@
 function round(x) {
-  let decimal = x - Math.floor(x);
+  let decimal = x - myFloor(x);
   if (decimal >= 0.5) {
-    return Math.ceil(x);
+    return myCeil(x);
   } else {
-    return Math.floor(x);
+    return myFloor(x);
   }
 }
   
@@ -17,10 +17,17 @@ function myCeil(x) {
   
 function myFloor(x) {
     let n = 0;
-    while (n <= x) {
-      n++;
+    if (x < 0) {
+      while (n > x) {
+        n--;
+      }
+      return n;
+    } else {
+      while (n <= x) {
+        n++;
+      }
+      return n - 1;
     }
-    return n - 1;
 }
   
 function trunc(x) {
