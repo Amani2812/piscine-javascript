@@ -1,35 +1,23 @@
-function round(x) {
-  let decimal = x - myFloor(x);
-  if (x < 0) {
-    return decimal <= -0.5 ? myFloor(x) - 1 : myFloor(x);
-  } else {
-    return decimal >= 0.5 ? myCeil(x) : myFloor(x);
-  }
+function round(num) {
+  return num < 0 ? -floor(-num + 0.5) : floor(num + 0.5);
 }
 
-function myCeil(x) {
-  let n = 0;
-  while (n < x) {
-    n++;
-  }
-  return n;
+function ceil(num) {
+  if (num === (num | 0)) return num;  // If the number is already an integer
+  return num < 0 ? -(floor(-num)) : (floor(num) + 1);
 }
 
-function myFloor(x) {
-  let n = 0;
-  if (x < 0) {
-    while (n > x) {
-      n--;
-    }
-    return n;
-  } else {
-    while (n <= x) {
-      n++;
-    }
-    return n - 1;
-  }
+function floor(num) {
+  return num < 0 ? -Math.ceil(-num) : Math.floor(num);
 }
 
-function trunc(x) {
-  return x < 0 ? myCeil(x) : myFloor(x);
+function trunc(num) {
+  return num < 0 ? -Math.floor(-num) : Math.floor(num);
 }
+
+const nums = [3.7, -3.7, 3.1, -3.1];
+
+console.log(nums.map(round)); // [ 4, -4, 3, -3 ]
+console.log(nums.map(floor)); // [ 3, -4, 3, -4 ]
+console.log(nums.map(trunc)); // [ 3, -3, 3, -3 ]
+console.log(nums.map(ceil));  // [ 4, -3, 4, -3 ]
