@@ -1,0 +1,33 @@
+function round(x) {
+    if (x >= 0) {
+      return myFloor(x + 0.5);
+    } else {
+      return myCeil(x - 0.5);
+    }
+}
+  
+function myCeil(x) {
+    let n = 0;
+    while (n < x) {
+      n++;
+    }
+    return n;
+}
+  
+function myFloor(x) {
+    let n = 0;
+    while (n <= x) {
+      n++;
+    }
+    return n - 1;
+}
+  
+function trunc(x) {
+    return x < 0 ? myCeil(x) : myFloor(x);
+}
+  
+  const nums = [3.7, -3.7, 3.1, -3.1]
+  console.log(nums.map(round))
+  console.log(nums.map(myFloor))
+  console.log(nums.map(trunc))
+  console.log(nums.map(myCeil))
