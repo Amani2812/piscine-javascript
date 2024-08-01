@@ -1,86 +1,23 @@
-function round(int) {
-  let neg = false;
-  if (int < 0) {
-      neg = true;
-      int = -int;
-  }
-  let counter = 0;
-  while (!(int < 1 && int > -1)) {
-      int -= 1;
-      counter++;
-  }
-  if (int < 0.5) {
-      if (neg) {
-          return -counter;
-      } else {
-          return counter;
-      }
-  } else {
-      if (neg) {
-          return -counter - 1;
-      } else {
-          return counter + 1;
-      }
-  }
+function round(num) {
+  return num < 0 ? -floor(-num + 0.5) : floor(num + 0.5);
 }
 
-function floor(int) {
-  let neg = false;
-  if (int < 0) {
-      neg = true;
-      int = -int;
-  }
-  let intCopy = int;
-  let counter = 0;
-  while (!(intCopy < 1 && intCopy > -1)) {
-      intCopy -= 1;
-      counter++;
-  }
-  if (neg) {
-      return -counter - 1;
-  } else {
-      return counter;
-  }
+function ceil(num) {
+  if (num === (num | 0)) return num;  // If the number is already an integer
+  return num < 0 ? -(floor(-num)) : (floor(num) + 1);
 }
 
-function ceil(int) {
-  if (!int) return 0;
-  let neg = false;
-  if (int < 0) {
-      neg = true;
-      int = -int;
-  }
-  let intCopy = int;
-  let counter = 0;
-  while (!(intCopy < 1 && intCopy >= 0)) {
-      intCopy -= 1;
-      counter++;
-  }
-  if (neg) {
-      return -counter;
-  } else {
-      return counter + 1;
-  }
+function floor(num) {
+  return num < 0 ? -Math.ceil(-num) : Math.floor(num);
 }
 
-function trunc(int) {
-  let counter = 0;
-  if (int > 0xfffffffff) {
-      int -= 0xfffffffff;
-      counter += 0xfffffffff;
-  }
-  let neg = false;
-  if (int < 0) {
-      neg = true;
-      int = -int;
-  }
-  let intCopy = int;
-  while (!(intCopy < 1 && intCopy > -1)) {
-      intCopy -= 1;
-      counter++;
-  }
-  if (neg) {
-      return -counter;
-  }
-  return counter;
+function trunc(num) {
+  return num < 0 ? -Math.floor(-num) : Math.floor(num);
 }
+
+const nums = [3.7, -3.7, 3.1, -3.1];
+
+console.log(nums.map(round)); // [ 4, -4, 3, -3 ]
+console.log(nums.map(floor)); // [ 3, -4, 3, -4 ]
+console.log(nums.map(trunc)); // [ 3, -3, 3, -3 ]
+console.log(nums.map(ceil));  // [ 4, -3, 4, -3 ]
