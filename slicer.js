@@ -8,5 +8,4 @@ function slicer(){
                 newArr.push(arr[i]);
                 }
                 }
-                console.log(newArr)
 }
