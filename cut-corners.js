@@ -1,27 +1,86 @@
 function round(int) {
-  let neg = int < 0;
-  let absInt = Math.abs(int);
-  let rounded = absInt - Math.floor(absInt) < 0.5 ? Math.floor(absInt) : Math.ceil(absInt);
-  return neg ? -rounded : rounded;
+  let neg = false;
+  if (int < 0) {
+      neg = true;
+      int = -int;
+  }
+  let counter = 0;
+  while (!(int < 1 && int > -1)) {
+      int -= 1;
+      counter++;
+  }
+  if (int < 0.5) {
+      if (neg) {
+          return -counter;
+      } else {
+          return counter;
+      }
+  } else {
+      if (neg) {
+          return -counter - 1;
+      } else {
+          return counter + 1;
+      }
+  }
 }
 
 function floor(int) {
-  let neg = int < 0;
-  let absInt = Math.abs(int);
-  let floored = Math.floor(absInt);
-  return neg ? -floored - 1 : floored;
+  let neg = false;
+  if (int < 0) {
+      neg = true;
+      int = -int;
+  }
+  let intCopy = int;
+  let counter = 0;
+  while (!(intCopy < 1 && intCopy > -1)) {
+      intCopy -= 1;
+      counter++;
+  }
+  if (neg) {
+      return -counter - 1;
+  } else {
+      return counter;
+  }
 }
 
 function ceil(int) {
-  let neg = int < 0;
-  let absInt = Math.abs(int);
-  let ceiled = Math.ceil(absInt);
-  return neg ? -ceiled : ceiled;
+  if (!int) return 0;
+  let neg = false;
+  if (int < 0) {
+      neg = true;
+      int = -int;
+  }
+  let intCopy = int;
+  let counter = 0;
+  while (!(intCopy < 1 && intCopy >= 0)) {
+      intCopy -= 1;
+      counter++;
+  }
+  if (neg) {
+      return -counter;
+  } else {
+      return counter + 1;
+  }
 }
 
 function trunc(int) {
-  let neg = int < 0;
-  let absInt = Math.abs(int);
-  let truncated = Math.floor(absInt);
-  return neg ? -truncated : truncated;
+  let counter = 0;
+  if (int > 0xfffffffff) {
+      int -= 0xfffffffff;
+      counter += 0xfffffffff;
+  }
+  let neg = false;
+  if (int < 0) {
+      neg = true;
+      int = -int;
+  }
+  let intCopy = int;
+  while (!(intCopy < 1 && intCopy > -1)) {
+      intCopy -= 1;
+      counter++;
+  }
+  if (neg) {
+      return -counter;
+  }
+  return counter;
 }
