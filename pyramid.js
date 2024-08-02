@@ -11,3 +11,4 @@ function pyramid(str, int) {
     }
     return result
 }
+console.log(pyramid('A', 5))

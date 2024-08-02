@@ -8,3 +8,4 @@ function triangle(char, height) {
     }
     return result;
 }
+console.log(triangle('*', 5)); // Output

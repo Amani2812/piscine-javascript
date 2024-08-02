@@ -13,3 +13,4 @@ function nasa(N) {
     }
     return result.trim();
 }
+console.log();(nasa(20));
