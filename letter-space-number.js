@@ -1,11 +1,10 @@
-function letterSpaceNumber(str){
-let result = [];
-let regex = /([a-zA-Z])\s([0-9])(?!\w)/
-let match = regex.exec(str);
-while(match !== null){
-    result.push(match[0]);
-    match = regex.exec(str);
+function letterSpaceNumber(str) {
+    const regex = /([a-zA-Z]) ([0-9])(?!\w)/g;
+    const matches = [];
+    let match;
+    while ((match = regex.exec(str)) !== null) {
+      matches.push(match[0]);
     }
-    return result;
-}
-console.log(letterSpaceNumber("Hello 1 World 2")); // ["Hello 1", "
+    return matches;
+  }
+console.log(letterSpaceNumber("Hello 1 World 2"));
