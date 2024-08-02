@@ -1,10 +1,5 @@
-const vowels = /[aeiou]/i;
-
-function addDotsAfterVowels(str) {
-    if (typeof str !== 'string') {
-        throw new Error('Input must be a string');
-    }
-    return str.replace(vowels, (match) => match + '.');
+const vowels = /[aeiou]/gi;
+function vowelDots(str) {
+    return str.replace(vowels, match => match + '.');
 }
-
-console.log(addDotsAfterVowels("Hello World"));
+console.log(vowelDots('hello world'));
