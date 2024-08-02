@@ -6,12 +6,9 @@ function getURL(dataSet) {
 function greedyQuery(dataSet) {
     const urls = getURL(dataSet);
     return urls.filter(url => {
-        const queryString = url.split('?')[1];
-        if (!queryString) {
-            return false; 
-        }
-        const queryParams = queryString.split('&');
-        return queryParams.length >= 3;
+        const urlObject = new URL(url);
+        const numParams = urlObject.searchParams.entries();
+        return Array.from(numParams).length >= 3;
     });
 }
 function notSoGreedy(dataSet) {
