@@ -1,4 +1,4 @@
-function findExpression(num) {
+const findExpression = num => {
     for (let i = 0; i < 100000; i++) {
         let cpy = 1, seq = "1";
         while (cpy < num) {
@@ -10,7 +10,7 @@ function findExpression(num) {
                 seq += " mul2";
             }
         }
-        if (cpy === num) return seq;
+        if (cpy === num && seq.includes("add4") && seq.includes("mul2") && !/[5-9]/.test(seq)) return seq;
     }
     return undefined;
-}
+};
