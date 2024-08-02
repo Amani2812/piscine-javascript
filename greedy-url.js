@@ -1,22 +1,41 @@
 function getURL(dataSet) {
-    const urlPattern = /https?:\/\/[^\s/$.?#].[^\s]*/g;
-    const urls = dataSet.match(urlPattern);
-    return urls || [];
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    return dataSet.match(urlRegex);
 }
+
 function greedyQuery(dataSet) {
-    const urls = getURL(dataSet);
-    return urls.filter(url => {
-        const urlObject = new URL(url);
-        const numParams = urlObject.searchParams.entries();
-        return Array.from(numParams).length >= 3;
-    });
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const urls = dataSet.match(urlRegex);
+    const result = [];
+    for (const url of urls) {
+        const queryParamRegex = /\?(.+)$/;
+        const match = url.match(queryParamRegex);
+        if (match) {
+            const queryParams = match[1].split('&');
+            if (queryParams.length >= 3) {
+                result.push(url);
+            }
+        }
+    }
+    return result;
 }
+
 function notSoGreedy(dataSet) {
-    return (dataSet.match(/https?:\/\/[^\s]+/g) || []).filter(url => {
-        const numParams = (new URL(url)).searchParams.entries();
-        return Array.from(numParams).length >= 2 && Array.from(numParams).length <= 3;
-    });
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const urls = dataSet.match(urlRegex);
+    const result = [];
+    for (const url of urls) {
+        const queryParamRegex = /\?(.+)$/;
+        const match = url.match(queryParamRegex);
+        if (match) {
+            const queryParams = match[1].split('&');
+            if (queryParams.length >= 2 && queryParams.length <= 3) {
+                result.push(url);
+            }
+        }
+    }
+    return result;
 }
-console.log(greedyQuery("https://example.com?param1=value1&param2=value2&param3=value3"));
-console.log(notSoGreedy("https://example.com?param1=value1&param2=value2&param3=value3"));
-console.log(notSoGreedy("https://example.com?param1=value1&param2=value2"));
+console.log(getURL("https://www.google.com https://www.facebook.com https://www.twitter.com https://www.google.com https://www.facebook.com https://www.twitter.com"));
+console.log(greedyQuery("https://www.google.com https://www.facebook.com https://www.twitter.com https://www.google.com https://www.facebook.com https://www.twitter.com"));
+console.log(notSoGreedy("https://www.google.com https://www.facebook.com https://www.twitter.com https://www.google.com https://www.facebook.com https://www.twitter.com"));
