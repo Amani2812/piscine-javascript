@@ -1,0 +1,1 @@
+Create a function named pyramid which works just like your triangle function. But, it should be pyramid shaped.
