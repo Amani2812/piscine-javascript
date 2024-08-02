@@ -3,4 +3,4 @@ function ionOut(string) {
     let result = words.filter(word => word.includes('tion')).map(word => word.replace('ion', ''));
     return result;
 }
-console.log(ionOut("citation education nation"));
+console.log(ionOut("sensation temptation"));
