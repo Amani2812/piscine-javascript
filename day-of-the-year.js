@@ -1,4 +1,4 @@
-function dayOfTheYear(date){
+function dayOfTheYear(date) {
     const year = date.getFullYear();
     const startOfYear = new Date(year, 0, 1);
     const diffInMilliseconds = date - startOfYear;
