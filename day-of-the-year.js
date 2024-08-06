@@ -1,7 +1,6 @@
 function dayOfTheYear(date) {
-    const year = date.getFullYear();
-    const startOfYear = new Date(year, 0, 1);
-    const diffInMilliseconds = date - startOfYear;
-    const diffInDays = Math.floor(diffInMilliseconds / (1000 * 60 * 60 * 24));
-    return diffInDays;
-};
+    const startOfYear = new Date(date.getFullYear(), 0, 1);
+    const diff = date - startOfYear;
+    const daysSinceFirstDay = Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
+    return daysSinceFirstDay;
+}
