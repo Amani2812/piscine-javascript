@@ -1,9 +1,8 @@
 function countLeapYears(date) {
     const year = date.getFullYear();
     function leapYearsUpTo(year) {
-        let count = Math.floor(year / 4);
-        count -= Math.floor(year / 100);
-        count += Math.floor(year / 400);
+        year -= 1;
+        let count = Math.floor(year / 4) - Math.floor(year / 100) + Math.floor(year / 400);
         return count;
     }
     return leapYearsUpTo(year);
