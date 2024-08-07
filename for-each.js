@@ -1,7 +1,5 @@
-function forEach(arr, f) {
-    const newArr = []
-    for (let i = 0; i < arr.length; i++) {
-        newArr.push(f(arr[i], i, arr))
+const forEach = (array, callback) => {
+    for (let i = 0; i < array.length; i++) {
+        callback(array[i], i, array);
     }
-    return newArr
-}
+};
