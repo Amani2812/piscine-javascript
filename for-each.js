@@ -1,7 +1,7 @@
 const forEach = (arr, func) => {
-	let result = []
+	let res = []
 	for (let i = 0; i < arr.length; i++){
-		result.push(func(arr[i], i, arr))
+		res.push(func(arr[i], i, arr))
 	}
-	return result
+	return res
 }
