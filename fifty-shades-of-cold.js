@@ -1,38 +1,170 @@
-import {colors} from './data.js';
-export function generateClasses(){
-    let style = document.createElement('style')
-    style.innerHTML =  ''
-    for(let i = 0; i < colors.length;i++){
-        style.innerHTML +=  '.' + colors[i] + '{background:' + colors[i] + ';}'
-    }
-    document.getElementsByTagName('head')[0].appendChild(style);
+"use strict";
+const colors = [
+    'indianred',
+    'lightcoral',
+    'salmon',
+    'darksalmon',
+    'lightsalmon',
+    'crimson',
+    'red',
+    'firebrick',
+    'darkred',
+    'pink',
+    'lightpink',
+    'hotpink',
+    'deeppink',
+    'mediumvioletred',
+    'palevioletred',
+    'orange',
+    'coral',
+    'tomato',
+    'orangered',
+    'darkorange',
+    'yellow',
+    'gold',
+    'lightyellow',
+    'lemonchiffon',
+    'lightgoldenrodyellow',
+    'papayawhip',
+    'moccasin',
+    'peachpuff',
+    'palegoldenrod',
+    'khaki',
+    'darkkhaki',
+    'lavender',
+    'thistle',
+    'plum',
+    'violet',
+    'orchid',
+    'fuchsia',
+    'magenta',
+    'mediumorchid',
+    'mediumpurple',
+    'rebeccapurple',
+    'blueviolet',
+    'darkviolet',
+    'darkorchid',
+    'darkmagenta',
+    'purple',
+    'indigo',
+    'slateblue',
+    'darkslateblue',
+    'green',
+    'greenyellow',
+    'chartreuse',
+    'lawngreen',
+    'lime',
+    'limegreen',
+    'palegreen',
+    'lightgreen',
+    'mediumspringgreen',
+    'springgreen',
+    'mediumseagreen',
+    'seagreen',
+    'forestgreen',
+    'darkgreen',
+    'yellowgreen',
+    'olivedrab',
+    'olive',
+    'darkolivegreen',
+    'mediumaquamarine',
+    'darkseagreen',
+    'lightseagreen',
+    'darkcyan',
+    'teal',
+    'aqua',
+    'cyan',
+    'lightcyan',
+    'paleturquoise',
+    'aquamarine',
+    'turquoise',
+    'mediumturquoise',
+    'darkturquoise',
+    'cadetblue',
+    'steelblue',
+    'lightsteelblue',
+    'powderblue',
+    'lightblue',
+    'skyblue',
+    'lightskyblue',
+    'deepskyblue',
+    'dodgerblue',
+    'cornflowerblue',
+    'mediumslateblue',
+    'royalblue',
+    'blue',
+    'mediumblue',
+    'darkblue',
+    'navy',
+    'midnightblue',
+    'brown',
+    'cornsilk',
+    'blanchedalmond',
+    'bisque',
+    'navajowhite',
+    'wheat',
+    'burlywood',
+    'tan',
+    'rosybrown',
+    'sandybrown',
+    'goldenrod',
+    'darkgoldenrod',
+    'peru',
+    'chocolate',
+    'saddlebrown',
+    'sienna',
+    'maroon',
+    'white',
+    'snow',
+    'honeydew',
+    'mintcream',
+    'azure',
+    'aliceblue',
+    'ghostwhite',
+    'whitesmoke',
+    'seashell',
+    'beige',
+    'oldlace',
+    'floralwhite',
+    'ivory',
+    'antiquewhite',
+    'linen',
+    'lavenderblush',
+    'mistyrose',
+    'gainsboro',
+    'lightgray',
+    'silver',
+    'darkgray',
+    'gray',
+    'dimgray',
+    'lightslategray',
+    'slategray',
+    'darkslategray',
+    'black',
+]
 
+export const generateClasses = () => {
+    const style = document.createElement('style')
+    for (const color of colors) {
+        style.innerHTML += `.${color} {\n   background: ${color};\n}\n`}
+    document.querySelector('head').append(style)
 }
-export function generateColdShades(){
-    let view = ['aqua', 'blue', 'turquoise', 'green', 'cyan', 'navy', 'purple']
-    for(let i = 0;i<colors.length;i++){
-        for(let j = 0;j<view.length;j++){
-            let Regex = new RegExp(view[j])
-            let bol = colors[i].match(Regex)
-            if(bol !== null){
-                let div = document.createElement('div')
-                // document.head.classList.add(colors[i])
-                div.className = colors[i]
-                div.textContent = colors[i]
-                document.body.append(div)
+
+export const generateColdShades = () => {
+    const coldColors = ["aqua", "blue", "turquoise", "green", "cyan", "navy", "purple"]
+    for (const color of colors) {
+        for (const coldColor of coldColors) {
+            if (color.includes(coldColor)) {
+                const div = document.createElement('div')
+                div.classList.add(color)
+                div.textContent = color
+                document.querySelector('body').append(div)
             }
         }
     }
 }
-export function choseShade(d){
-    let elem = document.querySelectorAll('div')
-    for(let i = 0;i<colors.length;i++){
-        let style = elem[i].className
-        let flag = elem[i].classList.contains(d)
-        if(!flag){
-            elem[i].classList.remove(style)
-            elem[i].classList.add(d)
-        } 
-    }
-    
+
+export const choseShade = (color) => {
+    const divs = [...document.querySelectorAll('div')]
+    divs.map(div => div.className = color)
 }
