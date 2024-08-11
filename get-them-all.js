@@ -1,51 +1,67 @@
+// Function 1: Get all architects and non-architects
 export const getArchitects = () => {
-  // Select all the <a> elements in the document
   const allPeople = document.querySelectorAll('a');
-  
-  // Filter out the architects based on the 'architect' class
-  const architects = Array.from(allPeople).filter(person => person.classList.contains('architect'));
-  
-  // Filter out the non-architects
-  const nonArchitects = Array.from(allPeople).filter(person => !person.classList.contains('architect'));
-  
+  const architects = [];
+  const nonArchitects = [];
+
+  allPeople.forEach(person => {
+      if (person.classList.contains('architect')) {
+          architects.push(person);
+      } else {
+          nonArchitects.push(person);
+      }
+  });
+
   return [architects, nonArchitects];
 };
 
+// Function 2: Get classical and non-classical architects
 export const getClassical = () => {
-  // Get all architects
   const [architects] = getArchitects();
-  
-  // Filter out the classical architects based on the 'classical' class
-  const classicalArchitects = architects.filter(architect => architect.classList.contains('classical'));
-  
-  // Filter out the non-classical architects
-  const nonClassicalArchitects = architects.filter(architect => !architect.classList.contains('classical'));
-  
+  const classicalArchitects = [];
+  const nonClassicalArchitects = [];
+
+  architects.forEach(architect => {
+      if (architect.classList.contains('classical')) {
+          classicalArchitects.push(architect);
+      } else {
+          nonClassicalArchitects.push(architect);
+      }
+  });
+
   return [classicalArchitects, nonClassicalArchitects];
 };
 
+// Function 3: Get active and non-active classical architects
 export const getActive = () => {
-  // Get all classical architects
   const [classicalArchitects] = getClassical();
-  
-  // Filter out the active classical architects based on the 'active' class
-  const activeClassicalArchitects = classicalArchitects.filter(architect => architect.classList.contains('active'));
-  
-  // Filter out the non-active classical architects
-  const nonActiveClassicalArchitects = classicalArchitects.filter(architect => !architect.classList.contains('active'));
-  
+  const activeClassicalArchitects = [];
+  const nonActiveClassicalArchitects = [];
+
+  classicalArchitects.forEach(architect => {
+      if (architect.classList.contains('active')) {
+          activeClassicalArchitects.push(architect);
+      } else {
+          nonActiveClassicalArchitects.push(architect);
+      }
+  });
+
   return [activeClassicalArchitects, nonActiveClassicalArchitects];
 };
 
+// Function 4: Identify Bonanno Pisano and remaining active classical architects
 export const getBonannoPisano = () => {
-  // Get all active classical architects
   const [activeClassicalArchitects] = getActive();
-  
-  // Find Bonanno Pisano by id
-  const bonannoPisano = document.getElementById('BonannoPisano');
-  
-  // Filter out the remaining active classical architects
-  const remainingArchitects = activeClassicalArchitects.filter(architect => architect.id !== 'BonannoPisano');
-  
+  let bonannoPisano = null;
+  const remainingArchitects = [];
+
+  activeClassicalArchitects.forEach(architect => {
+      if (architect.id === 'BonannoPisano') {
+          bonannoPisano = architect;
+      } else {
+          remainingArchitects.push(architect);
+      }
+  });
+
   return [bonannoPisano, remainingArchitects];
 };
