@@ -1,19 +1,23 @@
-// Function 1: Get all architects and non-architects
 export const getArchitects = () => {
+  // Select all <a> tags, which might represent people
   const allPeople = document.querySelectorAll('a');
   const architects = [];
   const nonArchitects = [];
 
+  // Iterate over all selected <a> tags
   allPeople.forEach(person => {
+      // If the class list contains 'architect', it's an architect
       if (person.classList.contains('architect')) {
-          architects.push(person);
+          architects.push(person.id);  // Push the id or name of the architect
       } else {
-          nonArchitects.push(person);
+          nonArchitects.push(person.id);  // Push the id or name of the non-architect
       }
   });
 
+  // Return arrays of IDs or names
   return [architects, nonArchitects];
 };
+
 
 // Function 2: Get classical and non-classical architects
 export const getClassical = () => {
