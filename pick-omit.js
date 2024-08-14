@@ -1,10 +1,11 @@
-function pick(obj, key) {
-    if (obj.hasOwnProperty(key)) {
-        return { [key]: obj[key] };
-    }
-    return {};
+function pick(obj, keys) {
+    return keys.reduce((acc, key) => {
+        if (obj.hasOwnProperty(key)) {
+            acc[key] = obj[key];
+        }
+        return acc;
+    }, {});
 }
-
 function omit(obj, key) {
     return Object.keys(obj).reduce((acc, k) => {
         if (k !== key) {
