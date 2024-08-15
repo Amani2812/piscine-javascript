@@ -16,7 +16,7 @@ function filterValues(obj, callback) {
     return result;
   }
   
-  function reduceValues(obj, callback, initialValue) {
+  function reduceValues(obj, callback, initialValue = 0) {
     let accumulator = initialValue;
     for (const key in obj) {
       accumulator = callback(accumulator, obj[key]);
