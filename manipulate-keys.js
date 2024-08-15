@@ -11,3 +11,13 @@ function reduceKeys(obj, callback, initialValue = '') {
     }
     return accumulator;
   }
+  
+  function filterKeys(obj, callback) {
+    const result = {};
+    for (const key in obj) {
+      if (callback(key)) {
+        result[key] = obj[key];
+      }
+    }
+    return result;
+  }
