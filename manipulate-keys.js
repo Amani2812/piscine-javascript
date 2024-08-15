@@ -21,3 +21,11 @@ function reduceKeys(obj, callback, initialValue = '') {
     }
     return result;
   }
+
+  function mapKeys(obj, callback) {
+    const result = {};
+    for (const key in obj) {
+      result[callback(key)] = obj[key];
+    }
+    return result;
+  }
