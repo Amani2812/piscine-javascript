@@ -1,82 +1,87 @@
 import { gossips } from './data.js'
+
 export function grid() {
-    let allChange = document.createElement('div')
-    allChange.className = 'ranges'
-    let width = document.createElement('input')
-    width.className = 'range'
-    width.id = 'width'
-    width.type = 'range'
-    width.value = ''
-    width.min = '200'
-    width.max = '800'
-    width.addEventListener('input', function () {
-        let gos = document.querySelectorAll('.gossip')
-        gos.forEach(e => {
-            e.style.width = width.value + 'px'
+    // Create the ranges div
+    let rangesDiv = document.createElement('div')
+    rangesDiv.className = 'ranges'
+
+    // Create the width range input
+    let widthRange = document.createElement('input')
+    widthRange.className = 'range'
+    widthRange.id = 'width'
+    widthRange.type = 'range'
+    widthRange.min = '200'
+    widthRange.max = '800'
+    widthRange.value = '400' // default value
+    widthRange.addEventListener('input', function () {
+        let gossips = document.querySelectorAll('.gossip')
+        gossips.forEach(e => {
+            e.style.width = widthRange.value + 'px'
         })
     })
+    rangesDiv.appendChild(widthRange)
 
-    let fontSize = document.createElement('input')
-    fontSize.className = 'range'
-    fontSize.id = 'fontSize'
-    fontSize.type = 'range'
-    fontSize.min = '20'
-    fontSize.max = '40'
-    fontSize.value = ''
-    fontSize.addEventListener('input', function () {
-        let gos = document.querySelectorAll('.gossip')
-        gos.forEach(e => {
-            e.style.fontSize = fontSize.value + 'px'
+    // Create the font size range input
+    let fontSizeRange = document.createElement('input')
+    fontSizeRange.className = 'range'
+    fontSizeRange.id = 'fontSize'
+    fontSizeRange.type = 'range'
+    fontSizeRange.min = '20'
+    fontSizeRange.max = '40'
+    fontSizeRange.value = '30' // default value
+    fontSizeRange.addEventListener('input', function () {
+        let gossips = document.querySelectorAll('.gossip')
+        gossips.forEach(e => {
+            e.style.fontSize = fontSizeRange.value + 'px'
         })
     })
+    rangesDiv.appendChild(fontSizeRange)
 
-    let background = document.createElement('input')
-    background.className = 'range'
-    background.id = 'background'
-    background.type = 'range'
-    background.min = '20'
-    background.max = '75'
-    background.value = ''
-    background.addEventListener('input', function () {
-        let gos = document.querySelectorAll('.gossip')
-        gos.forEach(e => {
-            e.style.background = " hsl(280, 50%," + background.value + "%)"
+    // Create the background range input
+    let backgroundRange = document.createElement('input')
+    backgroundRange.className = 'range'
+    backgroundRange.id = 'background'
+    backgroundRange.type = 'range'
+    backgroundRange.min = '20'
+    backgroundRange.max = '75'
+    backgroundRange.value = '50' // default value
+    backgroundRange.addEventListener('input', function () {
+        let gossips = document.querySelectorAll('.gossip')
+        gossips.forEach(e => {
+            e.style.background = "hsl(280, 50%," + backgroundRange.value + "%)"
         })
-        console.log(background.value)
     })
+    rangesDiv.appendChild(backgroundRange)
 
-    allChange.appendChild(width)
-    allChange.appendChild(fontSize)
-    allChange.appendChild(background)
-    document.body.appendChild(allChange)
+    document.body.appendChild(rangesDiv)
 
-    let share = document.createElement("form")
-    share.className = "gossip"
-    document.body.appendChild(share)
+    // Create the first gossip card as a form
+    let firstGossip = document.createElement('div')
+    firstGossip.className = "gossip"
     let textarea = document.createElement("textarea")
     textarea.setAttribute("placeholder", "Got a gossip to share?")
-    share.appendChild(textarea)
+    firstGossip.appendChild(textarea)
     let button = document.createElement("button")
     button.innerHTML = "Share gossip!"
-    share.appendChild(button)
-    button.addEventListener("click", function () {
+    firstGossip.appendChild(button)
+    button.addEventListener("click", function (event) {
         let val = textarea.value
-        let goss1 = document.createElement('div')
-        goss1.className = "gossip"
-        goss1.textContent = val
-        document.body.insertBefore(goss1, document.querySelectorAll('.gossip')[1])
+        let newGossip = document.createElement('div')
+        newGossip.className = "gossip"
+        newGossip.textContent = val
+        document.body.insertBefore(newGossip, document.querySelectorAll('.gossip')[1])
         textarea.value = ""
         event.preventDefault()
     })
-    addGross(gossips)
+    document.body.appendChild(firstGossip)
 
-
-}
-function addGross(goss) {
-    goss.forEach(elem => {
-        let goss = document.createElement('div')
-        goss.className = "gossip"
-        goss.innerHTML = elem
-        document.body.appendChild(goss)
+    // Add the rest of the gossips
+    gossips.forEach((gossip, index) => {
+        if (index > 0) {
+            let gossipDiv = document.createElement('div')
+            gossipDiv.className = "gossip"
+            gossipDiv.textContent = gossip
+            document.body.appendChild(gossipDiv)
+        }
     })
 }
