@@ -54,33 +54,31 @@ export function grid() {
 
     document.body.appendChild(rangesDiv)
 
-    // Create the first gossip card as a form
-    let firstGossip = document.createElement('div')
-    firstGossip.className = "gossip"
+    // Add the gossips
+    gossips.forEach((gossip, index) => {
+        let gossipDiv = document.createElement('div')
+        gossipDiv.className = "gossip"
+        gossipDiv.textContent = gossip
+        document.body.appendChild(gossipDiv)
+    })
+
+    // Create the form for new gossips
+    let newGossipForm = document.createElement('div')
+    newGossipForm.className = "gossip"
     let textarea = document.createElement("textarea")
     textarea.setAttribute("placeholder", "Got a gossip to share?")
-    firstGossip.appendChild(textarea)
+    newGossipForm.appendChild(textarea)
     let button = document.createElement("button")
     button.innerHTML = "Share gossip!"
-    firstGossip.appendChild(button)
+    newGossipForm.appendChild(button)
     button.addEventListener("click", function (event) {
         let val = textarea.value
         let newGossip = document.createElement('div')
         newGossip.className = "gossip"
         newGossip.textContent = val
-        document.body.insertBefore(newGossip, document.querySelectorAll('.gossip')[1])
+        document.body.appendChild(newGossip)
         textarea.value = ""
         event.preventDefault()
     })
-    document.body.appendChild(firstGossip)
-
-    // Add the rest of the gossips
-    gossips.forEach((gossip, index) => {
-        if (index > 0) {
-            let gossipDiv = document.createElement('div')
-            gossipDiv.className = "gossip"
-            gossipDiv.textContent = gossip
-            document.body.appendChild(gossipDiv)
-        }
-    })
+    document.body.appendChild(newGossipForm)
 }
