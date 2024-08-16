@@ -1,84 +1,58 @@
-import { places } from './data.js'
-
-export { explore }
-
-function explore() {
-    let sortedPlaces = sort(places)
-    document.body.style.overflowX = 'hidden';
-
-    createSections(sortedPlaces)
-    createDirection()
-
-    let sections = document.querySelectorAll('section');
-    let direction = document.querySelector('.direction')
-
-    const makeTag = (i) => {
-        const tag = document.createElement('a');
-        tag.className = 'location';
-        tag.style.color = sortedPlaces[i].color;
-        tag.textContent = `${sortedPlaces[i].name}\n${sortedPlaces[i].coordinates}`;
-        tag.setAttribute('href', `https://google.com/maps/place/${sortedPlaces[i].coordinates}`);
-        tag.setAttribute('target', '_blank');
-        sections[i].append(tag);
-    }
-
-    let prev = scrollY;
-    let prevIndex = Math.round(scrollY / window.innerHeight);
-    makeTag(prevIndex);
-
-    document.addEventListener('scroll', (e) => {
-        const index = Math.round(scrollY / window.innerHeight);
-        if (prevIndex != index) {
-            sections[prevIndex].childNodes[0].remove();
-            console.log(sections[index].childNodes, prevIndex, index)
-            makeTag(index);
-        }
-        prevIndex = index;
-
-        if (prev > scrollY) direction.textContent = 'N';
-        else if (prev < scrollY) direction.textContent = 'S';
-        prev = scrollY;
+function explore(data) {
+    const page = document.createElement("div");
+    page.className = "explore-page";
+  
+    data.sort((a, b) => b.latitude - a.latitude); // sort places from north to south
+  
+    data.forEach((place) => {
+      const section = document.createElement("section");
+      section.style.backgroundImage = `url(./where-do-we-go_images/${place.name}.jpg)`;
+      section.className = "place";
+  
+      const locationIndicator = document.createElement("a");
+      locationIndicator.className = "location";
+      locationIndicator.href = `https://www.google.com/maps/@?api=1&map_action=map&center=${place.latitude},${place.longitude}`;
+      locationIndicator.target = "_blank";
+      locationIndicator.textContent = `${place.name}\n${place.latitude}, ${place.longitude}`;
+      locationIndicator.style.color = place.color;
+  
+      const compass = document.createElement("div");
+      compass.className = "direction";
+  
+      section.appendChild(locationIndicator);
+      section.appendChild(compass);
+      page.appendChild(section);
     });
-}
-
-function sort(arr) {
-    let array = [...arr]
-    array.sort((a, b) => {
-        if (getNorth(a) > getNorth(b)) {
-            return -1
+  
+    document.body.appendChild(page);
+  
+    let currentPlaceIndex = 0;
+    let scrollDirection = null;
+  
+    window.addEventListener("scroll", () => {
+      const scrollPosition = window.scrollY + window.innerHeight / 2;
+      const sections = page.querySelectorAll("section");
+      const currentSection = sections[currentPlaceIndex];
+  
+      if (scrollPosition > currentSection.offsetTop && scrollPosition < currentSection.offsetTop + currentSection.offsetHeight) {
+        // update location indicator and compass
+        const locationIndicator = currentSection.querySelector(".location");
+        locationIndicator.textContent = `${data[currentPlaceIndex].name}\n${data[currentPlaceIndex].latitude}, ${data[currentPlaceIndex].longitude}`;
+        locationIndicator.style.color = data[currentPlaceIndex].color;
+  
+        const compass = currentSection.querySelector(".direction");
+        if (scrollDirection === "up") {
+          compass.textContent = "N";
+        } else if (scrollDirection === "down") {
+          compass.textContent = "S";
         }
-        if (getNorth(a) < getNorth(b)) {
-            return 1
-        }
-        return 0
-    })
-    return array
-}
-
-function getNorth(obj) {
-    let north = obj.coordinates.split(' ')[0].replace(/[°'."]/g, '')
-    if (north.includes('N')) {
-        north = Number(north.slice(0, 5))
-    } else {
-        north = Number(north.slice(0, 5)) * -1
-    }
-    return north
-}
-
-function createSections(sortedPlaces) {
-    sortedPlaces.forEach((place) => {
-        let section = document.createElement('section');
-        section.style.background = `url(./images/${place.name.toLowerCase().split(',')[0].replace(/ /g, '-')}.jpg)`;
-        section.style.backgroundRepeat = 'no-repeat';
-        section.style.backgroundSize = 'cover';
-        section.style.backgroundPosition = 'center';
-        document.body.append(section);
+      } else if (scrollPosition > currentSection.offsetTop + currentSection.offsetHeight) {
+        currentPlaceIndex++;
+        scrollDirection = "down";
+      } else if (scrollPosition < currentSection.offsetTop) {
+        currentPlaceIndex--;
+        scrollDirection = "up";
+      }
     });
-}
-
-function createDirection() {
-    let direction = document.createElement('div')
-    direction.className = 'direction';
-    direction.textContent = 'N';
-    document.body.append(direction);
-}
+  }  
+  explore(data);
