@@ -1,4 +1,5 @@
-function grid() {
+import { gossips } from './data.js'
+export function grid() {
     let allChange = document.createElement('div')
     allChange.className = 'ranges'
     let width = document.createElement('input')
