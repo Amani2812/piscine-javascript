@@ -1,7 +1,6 @@
-import { gossips } from './data.js'
+import { gossips } from './gossip-grid.data.js'
 
 export function grid() {
-    // Create the ranges div
     let rangesDiv = document.createElement('div')
     rangesDiv.className = 'ranges'
 
