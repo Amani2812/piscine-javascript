@@ -33,7 +33,7 @@ function grid() {
     ranges.appendChild(backgroundRange);
     gossipGrid.appendChild(ranges);
   
-    const gossipCards = data.map((gossip) => {
+    const gossipCards = gossips.map((gossip) => {
       const card = document.createElement('div');
       card.className = 'gossip';
       card.textContent = gossip;
