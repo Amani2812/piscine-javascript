@@ -1,31 +1,31 @@
-function reduceKeys(obj, callback, initialValue = '') {
-    let accumulator = initialValue;
-    let isFirst = true;
-    for (const key in obj) {
-      if (isFirst) {
-        accumulator = key;
-        isFirst = false;
-      } else {
-        accumulator = callback(accumulator, key);
-      }
+function filterKeys(nutrients, f) {
+    const newObj = new Object
+    for (const [key, value] of Object.entries(nutrients)) {
+        if (f(key)) newObj[key] = value
     }
-    return accumulator;
-  }
-  
-  function filterKeys(obj, callback) {
-    const result = {};
-    for (const key in obj) {
-      if (callback(key)) {
-        result[key] = obj[key];
-      }
-    }
-    return result;
-  }
+    return newObj
+}
 
-  function mapKeys(obj, callback) {
-    const result = {};
-    for (const key in obj) {
-      result[callback(key)] = obj[key];
+function mapKeys(nutrients, f) {
+    const newObj = new Object
+    for (const [key, value] of Object.entries(nutrients)) {
+        newObj[f(key)] = value
     }
-    return result;
-  }
+    return newObj
+}
+
+function reduceKeys(nutrients, f, acc = undefined) {
+    let reduced = acc? acc : Object.entries(nutrients)[0][0]
+    if (acc === 0) reduced = 0
+    if (acc) {
+        for (const [key] of Object.entries(nutrients)) 
+        {
+        reduced = f(reduced, key, acc)
+        } 
+    } else {
+        for (let i = 1; i < Object.entries(nutrients).length; i++) {
+            reduced = f(reduced, Object.entries(nutrients)[i][0])
+        }
+    }
+    return reduced
+}
