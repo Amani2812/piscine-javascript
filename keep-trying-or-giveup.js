@@ -1,5 +1,3 @@
-"use strict";
-
 function retry(count, callback) {
     let i = 0
     return async function again(...args) {
