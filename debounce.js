@@ -1,15 +1,17 @@
-function debounce (func, [wait=0], [options={}]){
-    let timeoutId;
-    return function(...args){
-        const context = this;
-        const later = function(){
-            timeoutId = null;
-            func.apply(context, args);
-            };
-            const callNow = options.leading === false? false : true;
-            clearTimeout(timeoutId);
-            timeoutId = setTimeout(later, wait);
-            if(callNow && !timeoutId) func.apply(context, args);
-            };
+function debounce(func, wait = 0) {
+    let timer
+    return (...args) => {
+        clearTimeout(timer)
+        timer = setTimeout(() => func(...args), wait)
+    }
 }
-function opDebounce
+
+
+function opDebounce(func, wait = 0, options = {}) {
+    let timer
+    return (...args) => {
+        if (!timer && options["leading"]) func(...args)
+        clearTimeout(timer)
+        timer = setTimeout(() => func(...args), wait)
+    }
+}
