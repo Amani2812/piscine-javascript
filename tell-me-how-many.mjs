@@ -8,5 +8,5 @@ fs.readdir(dirPath, (err, files) => {
     console.error(err);
     return;
   }
-  console.log(`There are ${files.length} entries in the directory.`);
+  console.log(files.length);
 });
