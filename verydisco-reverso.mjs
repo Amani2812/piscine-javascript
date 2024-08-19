@@ -8,7 +8,7 @@ const discoReversoWords = words.map((word) => {
   const chunkSize = Math.ceil(word.length / 2);
   const firstChunk = word.slice(0, chunkSize);
   const secondChunk = word.slice(chunkSize);
-  return firstChunk + secondChunk;
+  return secondChunk + firstChunk;
 });
 
 const discoReversoOutput = discoReversoWords.join(' ');
