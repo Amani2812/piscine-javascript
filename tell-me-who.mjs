@@ -21,7 +21,7 @@ fs.readdir(dirPath, (err, files) => {
 
   Promise.all(promises).then((contents) => {
     const guests = contents.map((content) => {
-      const [lastname, firstname] = content.trim().split(' ');
+      const [lastname, firstname] = content.trim().split('\n')[0].split(' ');
       return `${lastname} ${firstname}`;
     }).sort();
 
