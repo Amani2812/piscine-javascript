@@ -1,15 +1,20 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 
-// Path to the JSON file containing guest data
-const jsonFilePath = path.join(process.cwd(), 'guests.json'); 
-
-// Path to the output text file
-const outputFilePath = path.join(process.cwd(), 'vip.txt');
+// Determine the paths for the JSON file and output file
+const getPaths = (baseDir) => ({
+    jsonFilePath: path.join(baseDir, 'guests.json'),
+    outputFilePath: path.join(baseDir, 'vip.txt'),
+});
 
 // Function to read JSON file, filter, sort, and write to output file
-async function processGuests() {
+async function processGuests(baseDir) {
+    const { jsonFilePath, outputFilePath } = getPaths(baseDir);
+
     try {
+        // Ensure the directory exists
+        await fs.mkdir(baseDir, { recursive: true });
+
         // Read the JSON file
         const data = await fs.readFile(jsonFilePath, 'utf-8');
         const guests = JSON.parse(data);
@@ -38,6 +43,6 @@ async function processGuests() {
     }
 }
 
-// Execute the function
-processGuests();
-
+// Run the function with a base directory
+const baseDir = process.cwd(); // Default to current working directory
+processGuests(baseDir);
