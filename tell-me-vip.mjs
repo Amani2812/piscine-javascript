@@ -3,19 +3,34 @@ import path from 'path';
 
 // Function to extract guest information and check if they are a VIP
 async function extractAndCheckVIP(filePath) {
-    const data = await fs.promises.readFile(filePath, 'utf8');
-    const guest = JSON.parse(data);
+    try {
+        const data = await fs.promises.readFile(filePath, 'utf8');
+        const guest = JSON.parse(data);
 
-    if (guest.response === 'YES') {
-        const [firstName, lastName] = guest.name.split(' ');
-        return { lastName, firstName };
+        if (guest.response === 'YES') {
+            const [firstName, lastName] = guest.name.split(' ');
+            return { lastName, firstName };
+        }
+        return null;
+    } catch (error) {
+        console.error(`Error reading or parsing file ${filePath}:`, error);
+        return null;
     }
-    return null;
 }
 
 async function listVIPs(dirPath) {
     try {
+        if (!fs.existsSync(dirPath)) {
+            throw new Error(`Directory does not exist: ${dirPath}`);
+        }
+
         const files = await fs.promises.readdir(dirPath);
+        if (files.length === 0) {
+            console.log('No files found in directory.');
+            await fs.promises.writeFile(path.join(dirPath, 'vip.txt'), '');
+            return;
+        }
+
         const guestsPromises = files.map(async file => {
             const filePath = path.join(dirPath, file);
             return extractAndCheckVIP(filePath);
