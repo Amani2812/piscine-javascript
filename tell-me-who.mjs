@@ -1,5 +1,4 @@
 import fs from 'fs';
-import path from 'path';
 
 function extractName(fileName) {
     const [lastName, firstNameWithExt] = fileName.split('_');
@@ -33,4 +32,3 @@ if (!dirPath) {
 }
 
 listGuests(dirPath);
-
