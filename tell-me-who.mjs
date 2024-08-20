@@ -1,7 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 
-const directoryPath = process.argv[2];
+const directoryPath = './'; // default directory path
+
+if (process.argv.length > 2) {
+  directoryPath = process.argv[2];
+}
 
 fs.readdir(directoryPath, (err, files) => {
   if (err) {
@@ -12,10 +16,12 @@ fs.readdir(directoryPath, (err, files) => {
   const guests = [];
 
   files.forEach((file) => {
-    const filePath = path.join(directoryPath, file);
-    const fileContent = fs.readFileSync(filePath, 'utf8');
-    const guest = JSON.parse(fileContent);
-    guests.push(guest);
+    if (path.extname(file) === '.json') {
+      const filePath = path.join(directoryPath, file);
+      const fileContent = fs.readFileSync(filePath, 'utf8');
+      const guest = JSON.parse(fileContent);
+      guests.push({ firstname: guest.firstname, lastname: guest.lastname });
+    }
   });
 
   guests.sort((a, b) => {
