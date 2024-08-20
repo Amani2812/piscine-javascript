@@ -25,12 +25,6 @@ async function listVIPs(dirPath) {
         }
 
         const files = await fs.promises.readdir(dirPath);
-        if (files.length === 0) {
-            console.log('No files found in directory.');
-            await fs.promises.writeFile(path.join(dirPath, 'vip.txt'), '');
-            return;
-        }
-
         const guestsPromises = files.map(async file => {
             const filePath = path.join(dirPath, file);
             return extractAndCheckVIP(filePath);
@@ -50,7 +44,7 @@ async function listVIPs(dirPath) {
 
         // Save the VIP list to vip.txt
         const outputPath = path.join(dirPath, 'vip.txt');
-        await fs.promises.writeFile(outputPath, vipList);
+        await fs.promises.writeFile(outputPath, vipList || '');
 
         console.log('VIP list saved to vip.txt');
     } catch (err) {
