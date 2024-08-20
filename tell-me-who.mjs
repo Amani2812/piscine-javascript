@@ -1,35 +1,43 @@
 import fs from 'fs';
 import path from 'path';
 
-const dirPath = process.argv[2];
-
-if (!dirPath) {
-  console.error('Please provide a directory path as an argument');
-  process.exit(1);
+function extractName(fileName) {
+    const [lastName, firstNameWithExt] = fileName.split('_');
+    const firstName = firstNameWithExt.split('.')[0];
+    return {
+        lastName,
+        firstName
+    };
 }
 
-fs.readdir(dirPath, (err, files) => {
-  if (err) {
-    console.error(err);
+async function listGuests(dirPath) {
+    try {
+        const files = await fs.promises.readdir(dirPath);
+        const guests = files.map(file => {
+            const { lastName, firstName } = extractName(file);
+            return { lastName, firstName };
+        });
+
+        guests.sort((a, b) => {
+            if (a.lastName < b.lastName) return -1;
+            if (a.lastName > b.lastName) return 1;
+            if (a.firstName < b.firstName) return -1;
+            if (a.firstName > b.firstName) return 1;
+            return 0;
+        });
+
+        guests.forEach((guest, index) => {
+            console.log(`${index + 1}. ${guest.lastName} ${guest.firstName}`);
+        });
+    } catch (err) {
+        console.error('Error reading directory:', err);
+    }
+}
+
+const dirPath = process.argv[2];
+if (!dirPath) {
+    console.error('Please provide a directory path as an argument.');
     process.exit(1);
-  }
+}
 
-  const promises = files.map((file) => {
-    const filePath = path.join(dirPath, file);
-    return fs.promises.readFile(filePath, 'utf8');
-  });
-
-  Promise.all(promises).then((contents) => {
-    const guests = contents.map((content) => {
-      const [fullname] = content.trim().split('\n');
-      const [lastname, firstname] = fullname.split(' ');
-      return `${lastname} ${firstname}`;
-    }).sort();
-
-    guests.forEach((guest, index) => {
-      console.log(`${index + 1}. ${guest}`);
-    });
-  }).catch((err) => {
-    console.error(err);
-  });
-});
+listGuests(dirPath);
