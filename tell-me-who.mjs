@@ -1,5 +1,5 @@
-import * as fs from 'fs';
-import * as path from 'path';
+import fs from 'fs';
+import path from 'path';
 
 const dirPath = process.argv[2];
 
@@ -14,16 +14,21 @@ fs.readdir(dirPath, (err, files) => {
     process.exit(1);
   }
 
-  const guests = files
-    .filter(file => file.endsWith('.txt'))
-    .map(file => {
-      const filePath = path.join(dirPath, file);
-      const content = fs.readFileSync(filePath, 'utf8');
+  const promises = files.map((file) => {
+    const filePath = path.join(dirPath, file);
+    return fs.promises.readFile(filePath, 'utf8');
+  });
+
+  Promise.all(promises).then((contents) => {
+    const guests = contents.map((content) => {
       const [lastname, firstname] = content.trim().split(' ');
       return `${lastname} ${firstname}`;
-    })
-    .sort((a, b) => a.localeCompare(b));
+    }).sort();
 
-  const result = guests.map((guest, index) => `${index + 1}. ${guest}`).join('\n');
-  console.log(result);
+    guests.forEach((guest, index) => {
+      console.log(`${index + 1}. ${guest}`);
+    });
+  }).catch((err) => {
+    console.error(err);
+  });
 });
