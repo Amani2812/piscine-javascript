@@ -4,24 +4,18 @@ import path from 'path';
 function extractName(fileName) {
     const [lastName, firstNameWithExt] = fileName.split('_');
     const firstName = firstNameWithExt.split('.')[0];
-    return {
-        lastName,
-        firstName
-    };
+    return { lastName, firstName };
 }
 
 async function listGuests(dirPath) {
     try {
         const files = await fs.promises.readdir(dirPath);
-        const guests = files.map(file => {
-            const { lastName, firstName } = extractName(file);
-            return { lastName, firstName };
-        });
+        const guests = files.map(file => extractName(file));
 
         guests.sort((a, b) => {
-            const lastNameComparison = a.lastName.localeCompare(b.lastName, undefined, { sensitivity: 'base' });
-            if (lastNameComparison !== 0) return lastNameComparison;
-            return a.firstName.localeCompare(b.firstName, undefined, { sensitivity: 'base' });
+            const nameA = `${a.lastName} ${a.firstName}`;
+            const nameB = `${b.lastName} ${b.firstName}`;
+            return nameA.localeCompare(nameB);
         });
 
         guests.forEach((guest, index) => {
