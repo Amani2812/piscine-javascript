@@ -19,10 +19,10 @@ fs.readdir(directoryPath, (err, files) => {
   });
 
   guests.sort((a, b) => {
-    if (a.lastname < b.lastname) return -1;
-    if (a.lastname > b.lastname) return 1;
-    if (a.firstname < b.firstname) return -1;
-    if (a.firstname > b.firstname) return 1;
+    if (a.lastname.toLowerCase() < b.lastname.toLowerCase()) return -1;
+    if (a.lastname.toLowerCase() > b.lastname.toLowerCase()) return 1;
+    if (a.firstname.toLowerCase() < b.firstname.toLowerCase()) return -1;
+    if (a.firstname.toLowerCase() > b.firstname.toLowerCase()) return 1;
     return 0;
   });
 
