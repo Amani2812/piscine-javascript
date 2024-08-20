@@ -12,13 +12,10 @@ async function listGuests(dirPath) {
         const files = await fs.promises.readdir(dirPath);
         const guests = files.map(file => extractName(file));
 
-        // Sort guests first by last name, then by first name
         guests.sort((a, b) => {
-            if (a.lastName.toLowerCase() < b.lastName.toLowerCase()) return -1;
-            if (a.lastName.toLowerCase() > b.lastName.toLowerCase()) return 1;
-            if (a.firstName.toLowerCase() < b.firstName.toLowerCase()) return -1;
-            if (a.firstName.toLowerCase() > b.firstName.toLowerCase()) return 1;
-            return 0;
+            const lastNameComparison = a.lastName.localeCompare(b.lastName);
+            if (lastNameComparison !== 0) return lastNameComparison;
+            return a.firstName.localeCompare(b.firstName);
         });
 
         guests.forEach((guest, index) => {
@@ -36,3 +33,4 @@ if (!dirPath) {
 }
 
 listGuests(dirPath);
+
