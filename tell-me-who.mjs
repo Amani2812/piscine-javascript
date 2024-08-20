@@ -1,8 +1,9 @@
 import fs from 'fs';
+import path from 'path';
 
 function extractName(fileName) {
-    const [lastName, firstNameWithExt] = fileName.split('_');
-    const firstName = firstNameWithExt.split('.')[0];
+    const [firstName, lastNameWithExt] = fileName.split('_');
+    const lastName = lastNameWithExt.split('.')[0];
     return { lastName, firstName };
 }
 
@@ -11,12 +12,14 @@ async function listGuests(dirPath) {
         const files = await fs.promises.readdir(dirPath);
         const guests = files.map(file => extractName(file));
 
+        // Sort guests by last name first, then by first name
         guests.sort((a, b) => {
             const lastNameComparison = a.lastName.localeCompare(b.lastName);
             if (lastNameComparison !== 0) return lastNameComparison;
             return a.firstName.localeCompare(b.firstName);
         });
 
+        // Print guests in the required format
         guests.forEach((guest, index) => {
             console.log(`${index + 1}. ${guest.lastName} ${guest.firstName}`);
         });
