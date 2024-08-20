@@ -19,11 +19,9 @@ async function listGuests(dirPath) {
         });
 
         guests.sort((a, b) => {
-            if (a.lastName < b.lastName) return -1;
-            if (a.lastName > b.lastName) return 1;
-            if (a.firstName < b.firstName) return -1;
-            if (a.firstName > b.firstName) return 1;
-            return 0;
+            const lastNameComparison = a.lastName.localeCompare(b.lastName, undefined, { sensitivity: 'base' });
+            if (lastNameComparison !== 0) return lastNameComparison;
+            return a.firstName.localeCompare(b.firstName, undefined, { sensitivity: 'base' });
         });
 
         guests.forEach((guest, index) => {
