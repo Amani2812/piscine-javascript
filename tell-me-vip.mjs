@@ -15,6 +15,17 @@ async function processGuests(baseDir) {
         // Ensure the directory exists
         await fs.mkdir(baseDir, { recursive: true });
 
+        // Create the vip.txt file if it doesn't exist
+        if (!(await fs.exists(outputFilePath))) {
+            await fs.writeFile(outputFilePath, '', 'utf-8');
+        }
+
+        // Check if the guests.json file exists
+        if (!(await fs.exists(jsonFilePath))) {
+            console.error(`Error: guests.json file not found in ${baseDir}`);
+            return;
+        }
+
         // Read the JSON file
         const data = await fs.readFile(jsonFilePath, 'utf-8');
         const guests = JSON.parse(data);
