@@ -1,38 +1,30 @@
-import fs from 'fs';
-import path from 'path';
+import * as fs from 'fs';
+import * as path from 'path';
 
-const directoryPath = './'; // default directory path
+const dirPath = process.argv[2];
 
-if (process.argv.length > 2) {
-  directoryPath = process.argv[2];
+if (!dirPath) {
+  console.error('Please provide a directory path as an argument');
+  process.exit(1);
 }
 
-fs.readdir(directoryPath, (err, files) => {
+fs.readdir(dirPath, (err, files) => {
   if (err) {
     console.error(err);
-    return;
+    process.exit(1);
   }
 
-  const guests = [];
-
-  files.forEach((file) => {
-    if (path.extname(file) === '.json') {
-      const filePath = path.join(directoryPath, file);
-      const fileContent = fs.readFileSync(filePath, 'utf8');
-      const guest = JSON.parse(fileContent);
-      guests.push({ firstname: guest.firstname, lastname: guest.lastname });
-    }
-  });
-
-  guests.sort((a, b) => {
-    if (a.lastname.toLowerCase() < b.lastname.toLowerCase()) return -1;
-    if (a.lastname.toLowerCase() > b.lastname.toLowerCase()) return 1;
-    if (a.firstname.toLowerCase() < b.firstname.toLowerCase()) return -1;
-    if (a.firstname.toLowerCase() > b.firstname.toLowerCase()) return 1;
-    return 0;
-  });
+  const guests = files
+    .filter(file => file.endsWith('.txt'))
+    .map(file => {
+      const filePath = path.join(dirPath, file);
+      const content = fs.readFileSync(filePath, 'utf8');
+      const [lastname, firstname] = content.trim().split(' ');
+      return `${lastname} ${firstname}`;
+    })
+    .sort((a, b) => a.localeCompare(b));
 
   guests.forEach((guest, index) => {
-    console.log(`${index + 1}. ${guest.lastname} ${guest.firstname}`);
+    console.log(`${index + 1}. ${guest}`);
   });
 });
