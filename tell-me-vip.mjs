@@ -20,19 +20,20 @@ async function extractAndCheckVIP(filePath) {
 
 async function listVIPs(dirPath) {
     try {
+        // Ensure the directory exists
         if (!fs.existsSync(dirPath)) {
             throw new Error(`Directory does not exist: ${dirPath}`);
         }
 
+        // Read all files in the directory
         const files = await fs.promises.readdir(dirPath);
         const guestsPromises = files.map(async file => {
             const filePath = path.join(dirPath, file);
             return extractAndCheckVIP(filePath);
         });
 
+        // Filter out non-VIP guests and sort
         const guests = (await Promise.all(guestsPromises)).filter(Boolean);
-
-        // Sort guests by last name first, then by first name
         guests.sort((a, b) => {
             const lastNameComparison = a.lastName.localeCompare(b.lastName);
             if (lastNameComparison !== 0) return lastNameComparison;
@@ -42,9 +43,9 @@ async function listVIPs(dirPath) {
         // Format the list
         const vipList = guests.map((guest, index) => `${index + 1}. ${guest.lastName} ${guest.firstName}`).join('\n');
 
-        // Save the VIP list to vip.txt
+        // Save the VIP list to vip.txt (ensure file is created even if empty)
         const outputPath = path.join(dirPath, 'vip.txt');
-        await fs.promises.writeFile(outputPath, vipList || '');
+        await fs.promises.writeFile(outputPath, vipList);
 
         console.log('VIP list saved to vip.txt');
     } catch (err) {
