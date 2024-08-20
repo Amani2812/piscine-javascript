@@ -24,7 +24,6 @@ fs.readdir(dirPath, (err, files) => {
     })
     .sort((a, b) => a.localeCompare(b));
 
-  guests.forEach((guest, index) => {
-    console.log(`${index + 1}. ${guest}`);
-  });
+  const result = guests.map((guest, index) => `${index + 1}. ${guest}`).join('\n');
+  console.log(result);
 });
