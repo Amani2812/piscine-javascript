@@ -1,35 +1,21 @@
-import { promises as fs } from 'fs';
-import path from 'path';
+const fs = require('fs');
+const path = require('path');
 
-async function processGuests(baseDir) {
-  const jsonFilePath = path.join(baseDir, 'guests.json');
-  const outputFilePath = path.join(baseDir, 'vip.txt');
-
+async function main() {
   try {
-    if (!(await fs.exists(jsonFilePath))) return '';
+    const data = await
+    fs.promises.readFile(path.join(__dirname, 'invitations.json'), 'utf8');
+    const invitations = JSON.parse(data);
 
-    const data = await fs.readFile(jsonFilePath, 'utf-8');
-    const guests = JSON.parse(data);
+    const vipGuests = invitations.filter(guest => guest.rsvp === 'YES');
+    vipGuests.sort((a, b) => a.lastName.localeCompare(b.lastName))
+    const vipList= vipGuests.map((guest, index) => `${index + 1}. ${guest.lastName} ${guest.firstName}`).join('\n');
+    await
+    fs.promises.writeFile(path.join(__dirname, 'vip.txt'), vipList);
 
-    const vipGuests = guests.filter(guest => guest.response === 'YES');
-
-    vipGuests.sort((a, b) => {
-      const nameA = `${a.lastname} ${a.firstname}`.toLowerCase();
-      const nameB = `${b.lastname} ${b.firstname}`.toLowerCase();
-      return nameA.localeCompare(nameB);
-    });
-
-    const formattedGuests = vipGuests.map((guest, index) => 
-      `${index + 1}. ${guest.lastname} ${guest.firstname}`
-    ).join('\n');
-
-    await fs.writeFile(outputFilePath, formattedGuests, 'utf-8');
-
-    return formattedGuests;
-  } catch (error) {
-    console.error('Error processing guests:', error);
-    return '';
+    console.log('Vip list created successfully');
+    } catch (error) {
+    console.error('Error processing invitations:', error);
   }
 }
-
-export default processGuests;
+main();
